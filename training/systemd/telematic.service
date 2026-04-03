@@ -1,0 +1,15 @@
+[Unit]
+Description=Vehicle Telematic Service
+Documentation=man:telematicd(8)
+After=network.target dbus.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/telematicd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

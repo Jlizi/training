@@ -1,0 +1,14 @@
+[Unit]
+Description=Vehicle Diagnostic Service
+Documentation=man:diagnosticd(8)
+After=dbus.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/diagnosticd
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

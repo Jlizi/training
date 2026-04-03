@@ -1,0 +1,14 @@
+[Unit]
+Description=Vehicle Sensor Service
+Documentation=man:sensord(8)
+After=dbus.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/sensord
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
